@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Stack | Anuj KC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050607;
+      --card: #0e1013;
+      --border: #1f2228;
+      --cyan: #00d2ff;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 60px 5%; overflow-x: hidden; }
+
+    header { margin-bottom: 80px; text-align: center; }
+    .back-link { color: var(--cyan); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s; cursor: pointer; }
+    .back-link:hover { opacity: 0.7; letter-spacing: 1px; }
+    
+    h1 { font-size: 42px; margin-top: 20px; letter-spacing: -2px; }
+    h1 span { color: var(--cyan); }
+
+    /* TOOL GRID */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 30px;
+      position: relative;
+      /* Snappier transition */
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      text-decoration: none; /* Make entire card clickable if desired */
+      color: inherit;
+    }
+
+    .tool-card:hover {
+      border-color: var(--cyan);
+      background: #111418;
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 210, 255, 0.1);
+    }
+
+    .tool-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 25px;
+      transition: transform 0.4s ease;
+    }
+
+    .tool-card:hover .tool-logo {
+      transform: scale(1.2);
+    }
+
+    .tool-name { font-size: 22px; font-weight: 700; margin-bottom: 15px; color: #fff; }
+    .tool-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+
+    /* REDESIGNED ANCHOR BUTTON (Bottom Bar) */
+    .view-page-area {
+      position: absolute;
+      bottom: -60px; 
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: bottom 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tool-card:hover .view-page-area {
+      bottom: 0;
+    }
+
+    .view-btn-text {
+      color: #000;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ENTRANCE ANIMATION */
+    .tool-card {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .tool-card.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-link">← BACK TO PORTFOLIO</a>
+    <h1>EDITING <span>ARSENAL</span></h1>
+  </header>
+
+  <div class="stack-grid" id="stackGrid"></div>
+
+  <script>
+    // UPDATED: Links now point to your local .html pages
+    const tools = [
+      {
+        name: "DaVinci Resolve",
+        logo: "davinci.webp",
+        desc: "My primary tool for high-end color grading and final mastering. It provides the cinematic texture seen in my professional works.",
+        page: "davinci.html"
+      },
+      {
+        name: "After Effects",
+        logo: "AE.webp",
+        desc: "The core for complex visual effects, motion graphics, and advanced masking. Essential for my stylistic 'AEP' edits.",
+        page: "aftereffect.html"
+      },
+      {
+        name: "Premiere Pro",
+        logo: "pr.webp",
+        desc: "Used for high-speed storytelling and rough cuts. It bridges the gap between raw footage and a polished narrative.",
+        page: "pr.html"
+      },
+      {
+        name: "Blender",
+        logo: "blender.webp",
+        desc: "Integrating 3D elements into 2D footage. Used for camera tracking and creating depth in stylized video environments.",
+        page: "blender.html"
+      },
+      {
+        name: "Topaz AI",
+        logo: "topaz.webp",
+        desc: "Enhancing low-resolution footage and upscaling to 4K. It ensures that every frame is sharp and noise-free.",
+        page: "topaz.html"
+      }
+    ];
+
+    const grid = document.getElementById('stackGrid');
+
+    tools.forEach((tool, index) => {
+      // Changed div to 'a' tag so the whole card is an anchor link
+      const card = document.createElement('a');
+      card.className = 'tool-card';
+      card.href = tool.page;
+      card.style.transitionDelay = `${index * 0.05}s`; // Faster staggered reveal
+
+      card.innerHTML = `
+        <img src="${tool.logo}" class="tool-logo" alt="${tool.name}">
+        <div class="tool-name">${tool.name}</div>
+        <p class="tool-desc">${tool.desc}</p>
+        <div class="view-page-area">
+          <span class="view-btn-text">View Workflow</span>
+        </div>
+      `;
+      grid.appendChild(card);
+      
+      setTimeout(() => {
+        card.classList.add('loaded');
+      }, 50);
+    });
+
+    // Dynamic Glow effect
+    document.querySelectorAll('.tool-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0, 210, 255, 0.08), transparent 80%), var(--card)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.background = `var(--card)`;
+      });
+    });
+  </script>
+
+</body>
+</html>

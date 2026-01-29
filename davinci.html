@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DaVinci Resolve | Anuj KC Arsenal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050607;
+      --accent: #00d2ff; /* Change this for different apps */
+      --card: #0e1013;
+      --text: #e5e7eb;
+      --border: #1f2228;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* Glassmorphism Background */
+    .blur-blob {
+      position: fixed; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0,210,255,0.08) 0%, transparent 70%);
+      top: -10%; right: -10%; z-index: -1; pointer-events: none;
+    }
+
+    .container { max-width: 1100px; margin: 80px auto; padding: 0 5%; }
+
+    /* Header Nav */
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: 2px; transition: 0.3s; }
+    .back:hover { opacity: 0.6; padding-left: 5px; }
+
+    /* Hero Section */
+    .hero { display: flex; align-items: center; gap: 60px; margin-bottom: 80px; }
+    .software-icon { width: 220px; height: 220px; object-fit: contain; animation: float 5s infinite ease-in-out; filter: drop-shadow(0 0 30px rgba(0,210,255,0.2)); }
+    
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    .hero-text h1 { font-size: 72px; font-weight: 900; letter-spacing: -4px; line-height: 0.9; margin-bottom: 20px; }
+    .hero-text p { font-size: 20px; color: #9ca3af; max-width: 500px; }
+
+    /* Content Area */
+    .details-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; }
+    .description h2 { font-size: 24px; color: #fff; margin-bottom: 20px; border-left: 4px solid var(--accent); padding-left: 15px; }
+    .description p { line-height: 1.8; color: #9ca3af; margin-bottom: 20px; }
+
+    /* Download Box */
+    .action-card { background: var(--card); border: 1px solid var(--border); padding: 40px; border-radius: 30px; text-align: center; height: fit-content; }
+    .dl-btn { 
+      display: inline-block; width: 100%; padding: 18px; background: var(--accent); color: #000; 
+      text-decoration: none; border-radius: 15px; font-weight: 800; margin-top: 25px; transition: 0.4s;
+    }
+    .dl-btn:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,210,255,0.3); }
+
+    /* Hover Pop-up Logic */
+    .dl-btn::after { content: ' ↓'; opacity: 0; transition: 0.3s; }
+    .dl-btn:hover::after { opacity: 1; }
+
+    @media (max-width: 768px) { .hero { flex-direction: column; text-align: center; } .details-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="blur-blob"></div>
+
+  <div class="container">
+    <div class="nav">
+      <a href="software.html" class="back">← ARSENAL</a>
+      <div style="font-size: 10px; opacity: 0.4; letter-spacing: 3px;">01 / 05</div>
+    </div>
+
+    <div class="hero">
+      <img src="davinci.webp" class="software-icon">
+      <div class="hero-text">
+        <h1>DaVinci<br>Resolve</h1>
+        <p>The industry standard for cinematic color grading and non-linear editing.</p>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="description">
+        <h2>Contribution to My Edits</h2>
+        <p>DaVinci Resolve is where the "Soul" of my videos is created. I primarily use the Color Page to manipulate skin tones, add film grain, and create custom LUTs that give my work a professional, movie-like aesthetic.</p>
+        <p>Beyond color, I use the Fusion tab for high-end tracking and the Fairlight engine for precision sound design, ensuring that every beat of the music hits with maximum impact.</p>
+      </div>
+
+      <div class="action-card">
+        <p style="font-size: 13px; color: var(--accent); font-weight: 700;">STABLE VERSION 18.6</p>
+        <h3 style="margin: 10px 0;">Ready to Create?</h3>
+        <p style="font-size: 14px; opacity: 0.6;">Direct link to the official Blackmagic Design download portal.</p>
+        <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" class="dl-btn">Download Now</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

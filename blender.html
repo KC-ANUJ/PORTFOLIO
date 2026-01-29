@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blender | Anuj KC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #070504; --accent: #f5792a; --card: #15100e; --text: #e5e7eb; --border: #2e1f1a; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+    .blur-blob { position: fixed; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(245,121,42,0.08) 0%, transparent 70%); top:-10%; right:-10%; z-index:-1; }
+    .container { max-width: 1100px; margin: 80px auto; padding: 0 5%; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:60px; }
+    .back { color: var(--accent); text-decoration:none; font-weight:700; letter-spacing:2px; transition: 0.3s; }
+    .back:hover { opacity: 0.6; padding-left: 5px; }
+    .hero { display:flex; align-items:center; gap:60px; margin-bottom:80px; }
+    .software-icon { width:200px; filter: drop-shadow(0 0 30px rgba(245,121,42,0.3)); animation: float 5s infinite; }
+    @keyframes float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-15px)} }
+    .hero-text h1 { font-size:72px; font-weight:900; letter-spacing:-4px; line-height:0.9; color:#fff; }
+    .hero-text p { font-size: 20px; color: #9ca3af; margin-top: 15px; }
+    .details-grid { display:grid; grid-template-columns: 1.5fr 1fr; gap:50px; }
+    .description h2 { font-size:24px; border-left:4px solid var(--accent); padding-left:15px; margin-bottom:20px; }
+    .description p { line-height:1.8; color:#9ca3af; margin-bottom:20px; }
+    .action-card { background:var(--card); border:1px solid var(--border); padding:40px; border-radius:30px; text-align:center; height: fit-content; }
+    .dl-btn { display:inline-block; width:100%; padding:18px; background:var(--accent); color:#000; text-decoration:none; border-radius:15px; font-weight:800; transition:0.4s; }
+    .dl-btn:hover { transform:scale(1.03); box-shadow:0 15px 30px rgba(245,121,42,0.3); }
+    @media (max-width: 768px) { .hero { flex-direction: column; text-align: center; } .details-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="blur-blob"></div>
+  <div class="container">
+    <div class="nav"><a href="software.html" class="back">← ARSENAL</a><div style="opacity:0.4; letter-spacing: 2px;">04 / 05</div></div>
+    <div class="hero">
+      <img src="blender.webp" class="software-icon">
+      <div class="hero-text"><h1>Blender<br>3D</h1><p>Integrating the third dimension into cinematic reality.</p></div>
+    </div>
+    <div class="details-grid">
+      <div class="description">
+        <h2>Contribution to My Edits</h2>
+        <p>I use Blender to add depth to my videos that traditional editing can't achieve. This includes 3D camera tracking to place objects into real-world scenes and creating custom motion graphics elements.</p>
+        <p>By using the Eevee and Cycles render engines, I can generate realistic lighting and shadows, ensuring that 3D assets blend seamlessly with my live-action footage.</p>
+      </div>
+      <div class="action-card">
+        <p style="color:var(--accent); font-weight:700">OPEN SOURCE v4.0</p>
+        <h3 style="margin:10px 0">Shape Your World</h3>
+        <p style="font-size: 14px; opacity: 0.6; margin-bottom: 20px;">The world's most powerful free 3D creation suite.</p>
+        <a href="https://www.blender.org/download/" target="_blank" class="dl-btn">Download Now</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Vault | Coming Soon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050607;
+            --card: #0e1013;
+            --border: #1f2228;
+            --cyan: #00d2ff;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+
+        .container { width: 90%; max-width: 1100px; margin: auto; flex: 1; }
+
+        /* NAV */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 40px 0; }
+        .back-link { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 1px; transition: 0.3s; }
+        .back-link:hover { color: var(--cyan); }
+
+        /* HEADER */
+        .vault-header { margin: 60px 0; }
+        .vault-header h1 { font-size: clamp(40px, 8vw, 80px); font-weight: 900; letter-spacing: -4px; line-height: 0.9; }
+        .vault-header span { color: var(--cyan); }
+        .vault-header p { color: var(--muted); margin-top: 20px; font-size: 18px; max-width: 600px; }
+
+        /* GRID */
+        .asset-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 25px; 
+            filter: grayscale(1); /* Makes everything look inactive */
+        }
+
+        .asset-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .tag {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .asset-card h3 { font-size: 24px; margin-bottom: 10px; color: var(--muted); }
+        .asset-card p { color: #4b5563; font-size: 14px; line-height: 1.6; margin-bottom: 25px; }
+
+        .btn-locked {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .lock-icon { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            font-size: 18px; 
+            opacity: 0.2; 
+        }
+
+        /* FANCY FOOTER */
+        .construction-footer {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: linear-gradient(to top, rgba(0, 210, 255, 0.03), transparent);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--cyan);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cyan);
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 210, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+        }
+
+        .construction-footer h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .construction-footer p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="index.html" class="back-link">← BACK TO PORTFOLIO</a>
+            <div style="font-weight: 800; letter-spacing: 2px; font-size: 12px; opacity: 0.5;">VAULT V.1.0</div>
+        </nav>
+
+        <header class="vault-header">
+            <h1>The <span>Vault.</span></h1>
+            <p>I'm currently "liberating" the best tools and zipping them up. Check back soon for the ultimate creative toolkit.</p>
+        </header>
+
+        <div class="asset-grid">
+            
+            <div class="asset-card">
+                <span class="lock-icon">🔒</span>
+                <span class="tag">Coming Soon</span>
+                <h3>Sapphire 2024</h3>
+                <p>Advanced lighting and VFX suite. Currently bypassing the license server...</p>
+                <div class="btn-dl btn-locked">ACCESS DENIED</div>
+            </div>
+
+            <div class="asset-card">
+                <span class="lock-icon">🔒</span>
+                <span class="tag">Coming Soon</span>
+                <h3>Twixtor Pro</h3>
+                <p>The slow-motion king. Almost ready for the community.</p>
+                <div class="btn-dl btn-locked">ACCESS DENIED</div>
+            </div>
+
+            <div class="asset-card">
+                <span class="lock-icon">🔒</span>
+                <span class="tag">Coming Soon</span>
+                <h3>Project Files</h3>
+                <p>Custom templates and overlays. Organizing the archives.</p>
+                <div class="btn-dl btn-locked">ACCESS DENIED</div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="construction-footer">
+        <div class="status-badge">
+            <div class="pulse"></div>
+            SYSTEM UNDER CONSTRUCTION
+        </div>
+        <h2>Patience is a Virtue<span>.</span></h2>
+        <p>Im currently cooking the files and zipping the medicine. Be patient, it's worth the wait.</p>
+    </footer>
+
+</body>
+</html>

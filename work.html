@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Start a Project | Anuj KC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050607;
+      --card: rgba(20, 22, 26, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --cyan: #00d2ff;
+      --whatsapp: #25D366;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BACKGROUND GRADIENT GLOWS */
+    .glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.07) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      padding: 40px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* LEFT SIDE: THE TEXT */
+    .info-side h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .info-side h1 span {
+      color: var(--cyan);
+    }
+
+    .info-side p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .perks {
+      list-style: none;
+    }
+
+    .perks li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .perks li::before {
+      content: "✓";
+      margin-right: 12px;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    /* RIGHT SIDE: THE FORM */
+    .form-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 50px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 20px;
+      color: white;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      background: rgba(0, 210, 255, 0.02);
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--cyan);
+      color: black;
+      border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.02) translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 210, 255, 0.3);
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--whatsapp);
+      border: 1px solid var(--whatsapp);
+      padding: 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      text-decoration: none;
+    }
+
+    .whatsapp-btn:hover {
+      background: rgba(37, 211, 102, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .divider span {
+      padding: 0 15px;
+    }
+
+    .back-home {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .back-home:hover {
+      color: white;
+    }
+
+    /* MOBILE ADJUST */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .info-side h1 {
+        font-size: 42px;
+      }
+
+      .perks li {
+        justify-content: center;
+      }
+
+      .form-card {
+        padding: 30px;
+      }
+
+      .back-home {
+        top: 20px;
+        left: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow" style="top: -10%; left: -10%;"></div>
+  <div class="glow" style="bottom: -10%; right: -10%;"></div>
+
+  <a href="index.html" class="back-home">← GO BACK</a>
+
+  <div class="container">
+
+    <div class="info-side">
+      <h1>Let’s build<br>the <span>next.</span></h1>
+      <p>Have a vision for a cinematic masterpiece? Drop your details and I'll get back to you within 24 hours.</p>
+
+      <ul class="perks">
+        <li>Professional Color Grading</li>
+        <li>Advanced Motion Graphics</li>
+        <li>Fast Turnaround Time</li>
+        <li>Custom Sound Design</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <form id="workForm" action="https://formspree.io/f/xdagryva" method="POST">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" id="name" placeholder="Name:>" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" id="email" placeholder="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number (Optional)</label>
+          <input type="tel" name="phone" id="phone" placeholder="+977" pattern="[0-9]{10}" maxlength="10">
+        </div>
+
+        <div class="form-group">
+          <label>Drop a message</label>
+          <textarea name="message" id="project" rows="4" placeholder="Message" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">SEND VIA FORM</button>
+      </form>
+
+      <div class="divider"><span>OR</span></div>
+
+      <button type="button" onclick="sendToWhatsApp()" class="whatsapp-btn">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 10px;">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+        CHAT ON WHATSAPP
+      </button>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <a href="mailto:contact@kcanuj.com"
+          style="color: var(--muted); font-size: 12px; text-decoration: none; font-weight: 600; letter-spacing: 0.5px;">
+          Skibidi <span style="color: var(--cyan);">SIGMA</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. FORMSPREE HANDLING
+    const form = document.getElementById('workForm');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.querySelector('.submit-btn');
+
+      // Check phone length ONLY if something is entered
+      const phoneInput = document.getElementById('phone');
+      if (phoneInput.value.length > 0 && phoneInput.value.length !== 10) {
+        alert("Please enter a valid 10-digit phone number or leave it blank.");
+        return;
+      }
+
+      btn.innerHTML = "SENDING...";
+      btn.style.opacity = "0.7";
+      btn.style.pointerEvents = "none";
+
+      const data = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          btn.innerHTML = "SENT SUCCESSFULLY!";
+          btn.style.background = "#00ff88";
+          btn.style.color = "black";
+          btn.style.opacity = "1";
+          form.reset();
+        } else {
+          throw new Error();
+        }
+      } catch (error) {
+        btn.innerHTML = "ERROR! TRY AGAIN";
+        btn.style.background = "#ff4b2b";
+        btn.style.opacity = "1";
+        btn.style.pointerEvents = "all";
+      }
+    });
+
+    // 2. WHATSAPP DIRECT FUNCTION
+    function sendToWhatsApp() {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const project = document.getElementById('project').value;
+
+      const myNumber = "9764340707";
+
+      // Building message
+      let message = "Hello Anuj!%0A%0A";
+      if (name) message += `My Name: ${name}%0A`;
+      if (email) message += `Email: ${email}%0A`;
+      if (phone) message += `Phone: ${phone}%0A`;
+      if (project) message += `%0AProject Info: ${project}`;
+
+      const whatsappURL = `https://wa.me/977${myNumber}?text=${message}`;
+      window.open(whatsappURL, '_blank');
+    }
+  </script>
+
+</body>
+
+</html>
